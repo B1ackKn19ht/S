@@ -1,0 +1,1185 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+<title>I'm Sorry 💕</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Lato:wght@300;400;700&display=swap');
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{--pk:#ff6b9d;--rose:#ff4d8d;--pu:#9b59b6;--gold:#f0c060;--dk:#1a0a1e}
+html{scroll-behavior:smooth}
+body{font-family:'Lato',sans-serif;background:var(--dk);overflow-x:hidden}
+#particles{position:fixed;inset:0;pointer-events:none;z-index:0}
+.screen{min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;position:relative;z-index:1;padding:50px 20px}
+
+/* HERO */
+.s-hero{background:radial-gradient(ellipse at 50% 40%,#3d0a4a 0%,var(--dk) 70%)}
+.hero-emoji{font-size:5rem;display:block;margin-bottom:20px;animation:hb 1.4s ease-in-out infinite}
+.hero-title{font-family:'Playfair Display',serif;font-size:clamp(3rem,10vw,6rem);color:#fff;text-shadow:0 0 30px var(--pk),0 0 60px var(--rose);animation:fsd 1s ease forwards;opacity:0}
+.hero-title span{color:var(--pk)}
+.hero-sub{font-size:clamp(1rem,3vw,1.3rem);color:#e8c0d8;margin-top:16px;letter-spacing:3px;text-transform:uppercase;animation:fsd 1s .3s ease forwards;opacity:0}
+.scroll-hint{position:absolute;bottom:30px;color:#c090b0;font-size:.8rem;letter-spacing:2px;animation:bounce 2s infinite}
+.scroll-hint::after{content:' ↓'}
+
+/* SHARED */
+.stitle{font-family:'Playfair Display',serif;font-size:clamp(1.8rem,5vw,3rem);color:#fff;text-align:center;margin-bottom:10px}
+.stitle span{color:var(--pk)}
+.ssub{text-align:center;color:#b090b8;letter-spacing:2px;font-size:.85rem;text-transform:uppercase;margin-bottom:40px}
+.divider{width:80px;height:2px;background:linear-gradient(90deg,transparent,var(--pk),transparent);margin:0 auto 28px}
+
+/* SCENE SCREENS */
+.s-scene{background:linear-gradient(180deg,#0d0520,#1a0a2e);padding:60px 20px}
+.scene-wrap{display:flex;gap:22px;max-width:920px;width:100%;flex-wrap:wrap;justify-content:center}
+.scene-box{flex:1;min-width:min(300px,100%);background:rgba(255,255,255,.04);border:1px solid rgba(255,107,157,.25);border-radius:20px;overflow:hidden;opacity:0;transform:translateY(30px);transition:opacity .7s,transform .7s}
+.scene-box.visible{opacity:1;transform:translateY(0)}
+.scene-box svg{display:block;width:100%}
+.scene-lbl{text-align:center;padding:11px;color:#c090b8;font-family:'Playfair Display',serif;font-style:italic;font-size:.9rem;border-top:1px solid rgba(255,107,157,.15)}
+
+/* SORRY */
+.s-sorry{background:linear-gradient(160deg,#2d0a38,#1a0a1e 50%,#0d0520)}
+.sorry-card{background:rgba(255,255,255,.04);border:1px solid rgba(255,107,157,.3);border-radius:28px;padding:clamp(28px,6vw,56px);max-width:700px;width:100%;backdrop-filter:blur(16px);box-shadow:0 8px 60px rgba(255,77,141,.15);opacity:0;transform:translateY(40px);transition:opacity .8s,transform .8s}
+.sorry-card.visible{opacity:1;transform:translateY(0)}
+.sorry-card h2{font-family:'Playfair Display',serif;font-size:clamp(1.5rem,5vw,2.3rem);color:var(--pk);margin-bottom:20px;text-align:center}
+.sorry-card p{font-size:clamp(.93rem,2.4vw,1.08rem);color:#e8d0e0;line-height:1.9;margin-bottom:14px}
+.sorry-card em{color:var(--gold);font-style:italic}
+.qblock{border-left:3px solid var(--pk);padding:13px 18px;margin:18px 0;background:rgba(255,107,157,.06);border-radius:0 12px 12px 0}
+.qblock p{font-family:'Playfair Display',serif;font-style:italic;color:#f0c8dc!important;margin-bottom:0!important}
+
+/* MEMORIES */
+.s-mem{background:linear-gradient(180deg,#0d0520,#200a30);padding:60px 20px}
+.mgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(250px,100%),1fr));gap:18px;max-width:980px;width:100%}
+.mcard{background:rgba(255,255,255,.04);border:1px solid rgba(255,107,157,.2);border-radius:20px;padding:22px 18px;opacity:0;transform:translateY(25px) scale(.97);transition:opacity .6s,transform .6s,box-shadow .3s,border-color .3s}
+.mcard:hover{box-shadow:0 12px 40px rgba(255,77,141,.2);border-color:rgba(255,107,157,.5);transform:translateY(-4px) scale(1)!important}
+.mcard.visible{opacity:1;transform:translateY(0) scale(1)}
+.mcard svg{display:block;margin:0 auto 12px}
+.mcard h3{font-family:'Playfair Display',serif;color:var(--pk);font-size:1rem;margin-bottom:7px}
+.mcard p{color:#d0b8d8;font-size:.88rem;line-height:1.7}
+
+/* MINI SCENES */
+.s-mini{background:radial-gradient(ellipse at 50% 50%,#200a30,#0d0520 70%);padding:60px 20px}
+.mini-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(240px,100%),1fr));gap:18px;max-width:900px;width:100%}
+.mini-card{background:rgba(255,255,255,.04);border:1px solid rgba(155,89,182,.3);border-radius:18px;overflow:hidden;opacity:0;transform:scale(.95);transition:opacity .6s,transform .6s,box-shadow .3s}
+.mini-card:hover{box-shadow:0 8px 30px rgba(155,89,182,.3);transform:scale(1.02)!important}
+.mini-card.visible{opacity:1;transform:scale(1)}
+.mini-card svg{width:100%;display:block}
+.mini-lbl{text-align:center;padding:9px;color:#c090b8;font-family:'Playfair Display',serif;font-style:italic;font-size:.85rem}
+
+/* SPEAK UP */
+.s-speak{background:linear-gradient(160deg,#1a0520,#2d0a38 50%,#1a0520);padding:60px 20px}
+.emo-row{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;max-width:580px;margin-bottom:36px}
+.emo-pill{background:rgba(255,255,255,.06);border:1px solid rgba(255,107,157,.3);border-radius:50px;padding:9px 18px;display:flex;align-items:center;gap:8px;color:#e8d0e0;font-size:.88rem;opacity:0;transform:scale(.8);transition:opacity .4s,transform .4s,background .2s}
+.emo-pill.visible{opacity:1;transform:scale(1)}
+.emo-pill:hover{background:rgba(255,107,157,.15);border-color:var(--pk);transform:scale(1.06)!important}
+.emo-pill .e{font-size:1.3rem;animation:flt 2s ease-in-out infinite}
+.speak-card{background:rgba(255,255,255,.05);border:1px solid rgba(255,107,157,.3);border-radius:24px;padding:clamp(22px,5vw,46px);max-width:600px;width:100%;text-align:center;opacity:0;transform:translateY(30px);transition:opacity .8s,transform .8s}
+.speak-card.visible{opacity:1;transform:translateY(0)}
+.speak-card h2{font-family:'Playfair Display',serif;font-size:clamp(1.5rem,4vw,2.2rem);color:var(--pk);margin-bottom:18px}
+.speak-card p{color:#e0c8d8;font-size:clamp(.93rem,2.4vw,1.08rem);line-height:1.9;margin-bottom:13px}
+.speak-card em{color:var(--gold)}
+.dont-lose{font-family:'Playfair Display',serif;font-size:clamp(1.2rem,4vw,1.8rem);color:#fff;text-shadow:0 0 20px var(--pk);margin-top:8px}
+
+/* GROW TOGETHER */
+.s-grow{background:radial-gradient(ellipse at 50% 30%,#1a1050,#0d0520 60%);padding:60px 20px;text-align:center}
+.grow-svg{max-width:480px;width:100%;margin-bottom:28px;opacity:0;transition:opacity 1s}
+.grow-svg.visible{opacity:1}
+.grow-card{max-width:660px;opacity:0;transform:translateY(20px);transition:opacity .8s,transform .8s}
+.grow-card.visible{opacity:1;transform:translateY(0)}
+.grow-card p{color:#e0c8d8;font-size:clamp(1rem,2.4vw,1.12rem);line-height:2;margin-bottom:13px}
+.grow-card em{color:var(--gold)}
+.grow-tag{font-family:'Playfair Display',serif;font-size:clamp(1.2rem,4vw,2rem);color:var(--pk);text-shadow:0 0 20px var(--rose);line-height:1.7;margin-top:8px}
+
+/* FINAL */
+.s-final{background:radial-gradient(ellipse at 50% 50%,#3d0a4a,var(--dk) 70%);text-align:center}
+.final-hearts{font-size:3rem;letter-spacing:10px;margin-bottom:18px;animation:hb 1.4s ease-in-out infinite}
+.final-title{font-family:'Playfair Display',serif;font-size:clamp(2rem,7vw,4rem);color:#fff;text-shadow:0 0 20px var(--pk);margin-bottom:14px;opacity:0;transition:opacity 1s}
+.final-title.visible{opacity:1}
+.final-msg{font-size:clamp(1rem,3vw,1.18rem);color:#e0c0d8;max-width:520px;line-height:1.9;margin:0 auto 34px;opacity:0;transition:opacity 1s .3s}
+.final-msg.visible{opacity:1}
+.accept-btn{padding:16px 50px;background:linear-gradient(135deg,var(--rose),var(--pu));color:#fff;border:none;border-radius:50px;font-size:1.1rem;font-family:'Lato',sans-serif;font-weight:700;letter-spacing:1px;cursor:pointer;opacity:0;transition:opacity .5s .6s,transform .2s}
+.accept-btn.visible{opacity:1;animation:glow 2s ease-in-out infinite}
+.accept-btn:hover{transform:translateY(-3px) scale(1.03)}
+.accept-btn:active{transform:scale(.97)}
+
+/* BURST */
+#burst{position:fixed;inset:0;z-index:1500;pointer-events:none;display:flex;align-items:center;justify-content:center;background:rgba(0,0,0,0);transition:background .5s}
+#burst.dim{background:rgba(0,0,0,.9);pointer-events:all}
+#burst-text{font-family:'Playfair Display',serif;font-size:clamp(1.8rem,6vw,4rem);color:#fff;text-shadow:0 0 40px var(--pk);text-align:center;padding:20px;max-width:90vw;opacity:0;transform:scale(.5);transition:opacity .5s,transform .5s}
+#burst-text.show{opacity:1;transform:scale(1)}
+
+/* KEYFRAMES */
+@keyframes hb{0%,100%{transform:scale(1)}14%{transform:scale(1.2)}28%{transform:scale(1)}42%{transform:scale(1.15)}70%{transform:scale(1)}}
+@keyframes fsd{from{opacity:0;transform:translateY(-20px)}to{opacity:1;transform:translateY(0)}}
+@keyframes flt{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
+@keyframes bounce{0%,100%{transform:translateY(0)}50%{transform:translateY(8px)}}
+@keyframes glow{0%,100%{box-shadow:0 8px 30px rgba(255,77,141,.4)}50%{box-shadow:0 8px 50px rgba(255,77,141,.7),0 0 80px rgba(155,89,182,.3)}}
+@keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-5px)}}
+@keyframes twinkle{0%,100%{opacity:.3;transform:scale(.8)}50%{opacity:1;transform:scale(1.2)}}
+/* FIX: timeline visible state */
+.tl.visible{opacity:1!important;transform:translateX(0)!important}
+/* DECLARATION SCREEN */
+.s-declare{background:radial-gradient(ellipse at 50% 40%,#1a0a30,#0a0515 70%);padding:60px 20px;text-align:center}
+.declare-card{background:rgba(255,255,255,.04);border:2px solid rgba(255,107,157,.35);border-radius:28px;padding:clamp(28px,6vw,56px);max-width:680px;width:100%;position:relative;opacity:0;transform:translateY(30px);transition:opacity .8s,transform .8s}
+.declare-card.visible{opacity:1;transform:translateY(0)}
+.declare-card::before{content:'✦';position:absolute;top:-14px;left:50%;transform:translateX(-50%);font-size:1.4rem;color:var(--pk);background:#0a0515;padding:0 12px}
+.declare-title{font-family:'Playfair Display',serif;font-size:clamp(1.4rem,4vw,2.2rem);color:#fff;margin-bottom:20px}
+.declare-line{font-size:clamp(.93rem,2.4vw,1.08rem);color:#e0c8d8;line-height:1.9;margin-bottom:12px}
+.declare-line em{color:var(--gold)}
+.declare-highlight{font-family:'Playfair Display',serif;font-size:clamp(1.1rem,3vw,1.5rem);color:var(--pk);text-shadow:0 0 15px var(--rose);margin:20px 0;font-style:italic;line-height:1.8}
+.declare-stamp{font-family:'Playfair Display',serif;font-size:clamp(1.1rem,3.5vw,1.7rem);color:#fff;text-shadow:0 0 20px var(--pk);margin-top:20px;padding:14px 28px;border:2px solid rgba(255,107,157,.45);border-radius:14px;display:inline-block;animation:glow 2.5s ease-in-out infinite}
+/* MODAL */
+.m-overlay{position:fixed;inset:0;background:rgba(0,0,0,.88);z-index:1200;display:flex;align-items:center;justify-content:center;opacity:0;pointer-events:none;transition:opacity .4s;backdrop-filter:blur(10px);padding:16px;overflow-y:auto}
+.m-overlay.open{opacity:1;pointer-events:all}
+.m-box{background:linear-gradient(145deg,#1e0a34,#0d0520);border:1px solid rgba(255,107,157,.45);border-radius:28px;padding:22px 24px;max-width:500px;width:100%;text-align:center;transform:scale(.75) translateY(30px);transition:transform .4s cubic-bezier(.34,1.56,.64,1);box-shadow:0 24px 80px rgba(255,77,141,.25),inset 0 1px 0 rgba(255,255,255,.08);margin:auto}
+.m-overlay.open .m-box{transform:scale(1) translateY(0)}
+.m-emoji{font-size:2.6rem;display:block;margin-bottom:10px;animation:flt 2.5s ease-in-out infinite}
+.m-title{font-family:'Playfair Display',serif;font-size:clamp(1.15rem,3.5vw,1.7rem);color:#fff;margin-bottom:10px}
+.m-text{color:#e0c8d8;font-size:.88rem;line-height:1.6;margin-bottom:16px}
+.m-text em{color:var(--gold);font-style:italic}
+.m-text strong{color:var(--pk)}
+.m-btns{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
+.m-yes{padding:11px 26px;background:linear-gradient(135deg,var(--rose),var(--pu));color:#fff;border:none;border-radius:50px;font-size:.95rem;font-family:'Lato',sans-serif;font-weight:700;cursor:pointer;transition:transform .2s,box-shadow .2s;box-shadow:0 6px 20px rgba(255,77,141,.3)}
+.m-yes:hover{transform:translateY(-2px) scale(1.04);box-shadow:0 10px 28px rgba(255,77,141,.5)}
+.m-no{padding:10px 20px;background:rgba(255,255,255,.06);color:#b090b8;border:1px solid rgba(255,255,255,.14);border-radius:50px;font-size:.85rem;font-family:'Lato',sans-serif;cursor:pointer;transition:background .2s,color .2s}
+.m-no:hover{background:rgba(255,255,255,.12);color:#e0c8d8}
+.code-box{background:rgba(255,107,157,.1);border:2px solid rgba(255,107,157,.4);border-radius:12px;padding:10px 16px;margin:12px auto;font-family:'Playfair Display',serif;font-size:clamp(.95rem,2.5vw,1.2rem);color:#fff;text-shadow:0 0 14px var(--pk);letter-spacing:3px;max-width:300px}
+.code-hint{color:#b0a0b8;font-size:.8rem;font-style:italic;margin-top:4px}
+</style>
+</head>
+<body>
+<canvas id="particles"></canvas>
+<div id="burst"><div id="burst-text"></div></div>
+
+<!-- MODAL -->
+<div class="m-overlay" id="modal">
+  <div class="m-box">
+    <span class="m-emoji" id="m-emoji">👀</span>
+    <h2 class="m-title" id="m-title"></h2>
+    <div class="m-text" id="m-text"></div>
+    <div class="m-btns" id="m-btns"></div>
+  </div>
+</div>
+
+<!-- ══════════ S1: HERO ══════════ -->
+<section class="screen s-hero">
+  <span class="hero-emoji">💔</span>
+  <h1 class="hero-title">I'm <span>Sorry</span> Tanu !</h1>
+  <p class="hero-sub">From the bottom of my heart</p>
+  <div class="scroll-hint">scroll</div>
+</section>
+
+<!-- ══════════ S2: MALL DAY SCENE ══════════ -->
+<section class="screen s-scene">
+  <h2 class="stitle">Remember Our <span>Mall Day ...</span> 🕹️</h2>
+  <p class="ssub">the best kind of day with the best kind of person</p>
+  <div class="scene-wrap">
+
+    <!-- ARCADE -->
+    <div class="scene-box observe">
+      <svg viewBox="0 0 440 240" xmlns="http://www.w3.org/2000/svg">
+        <rect width="440" height="240" fill="#0a0118"/>
+        <!-- floor -->
+        <rect y="200" width="440" height="40" fill="#130828"/>
+        <!-- neon floor lines -->
+        <line x1="0" y1="201" x2="440" y2="201" stroke="#9b59b6" stroke-width=".5" opacity=".4"/>
+        <!-- back wall glow -->
+        <ellipse cx="220" cy="80" rx="180" ry="60" fill="#200840" opacity=".6"/>
+
+        <!-- ARCADE MACHINE -->
+        <g transform="translate(160,30)">
+          <rect width="120" height="170" rx="10" fill="#1a0835" stroke="#9b59b6" stroke-width="1.5"/>
+          <!-- screen bezel -->
+          <rect x="10" y="12" width="100" height="70" rx="5" fill="#0d0520"/>
+          <!-- screen glow -->
+          <rect x="14" y="16" width="92" height="62" rx="3" fill="#001122">
+            <animate attributeName="fill" values="#001122;#001a33;#001122" dur="1.5s" repeatCount="indefinite"/>
+          </rect>
+          <!-- score text -->
+          <text x="60" y="52" text-anchor="middle" font-size="9" font-family="monospace" fill="#00ffcc">
+            <animate attributeName="fill" values="#00ffcc;#ff6b9d;#ffff00;#00ffcc" dur="1s" repeatCount="indefinite"/>
+            SCORE: 9999
+          </text>
+          <text x="60" y="66" text-anchor="middle" font-size="7" font-family="monospace" fill="#88ff88">LEVEL 5</text>
+          <!-- control panel -->
+          <rect x="10" y="88" width="100" height="48" rx="5" fill="#25084a"/>
+          <!-- joystick -->
+          <circle cx="35" cy="112" r="9" fill="#333"/>
+          <circle cx="35" cy="112" r="5" fill="#ff4488">
+            <animate attributeName="cx" values="35;38;32;35" dur=".7s" repeatCount="indefinite"/>
+            <animate attributeName="cy" values="112;109;115;112" dur=".7s" repeatCount="indefinite"/>
+          </circle>
+          <!-- buttons -->
+          <circle cx="74" cy="105" r="6" fill="#e74c3c"/>
+          <circle cx="88" cy="105" r="6" fill="#2ecc71"/>
+          <circle cx="74" cy="120" r="6" fill="#3498db"/>
+          <circle cx="88" cy="120" r="6" fill="#f1c40f"/>
+          <!-- coin slot -->
+          <rect x="50" y="148" width="20" height="5" rx="2" fill="#555"/>
+          <!-- base -->
+          <rect x="-4" y="168" width="128" height="10" rx="3" fill="#111"/>
+        </g>
+
+        <!-- BOY (left) -->
+        <g transform="translate(108,90)">
+          <!-- legs -->
+          <rect x="-9" y="80" width="8" height="30" rx="4" fill="#2c3e50"/>
+          <rect x="3" y="80" width="8" height="30" rx="4" fill="#2c3e50"/>
+          <!-- shoes -->
+          <ellipse cx="-5" cy="111" rx="7" ry="4" fill="#1a252f"/>
+          <ellipse cx="7" cy="111" rx="7" ry="4" fill="#1a252f"/>
+          <!-- body -->
+          <rect x="-14" y="34" width="30" height="48" rx="8" fill="#4a6fa5"/>
+          <!-- left arm (idle) -->
+          <rect x="-26" y="38" width="14" height="7" rx="3" fill="#4a6fa5">
+            <animateTransform attributeName="transform" type="rotate" values="10,-14,42;0,-14,42;10,-14,42" dur="1.2s" repeatCount="indefinite"/>
+          </rect>
+          <!-- right arm toward machine (pressing buttons!) -->
+          <rect x="16" y="38" width="28" height="7" rx="3" fill="#4a6fa5">
+            <animateTransform attributeName="transform" type="rotate" values="-20,16,42;-35,16,42;-20,16,42" dur=".6s" repeatCount="indefinite"/>
+          </rect>
+          <!-- head -->
+          <circle cx="1" cy="18" r="20" fill="#ffcc99"/>
+          <!-- hair -->
+          <ellipse cx="1" cy="4" rx="19" ry="11" fill="#2c1a0e"/>
+          <rect x="-18" y="2" width="6" height="18" rx="3" fill="#2c1a0e"/>
+          <!-- eyes (excited) -->
+          <ellipse cx="-7" cy="16" rx="4" ry="4" fill="#fff"/>
+          <circle cx="-7" cy="16" r="2.5" fill="#333"/>
+          <circle cx="-6" cy="15" r="1" fill="#fff"/>
+          <ellipse cx="9" cy="16" rx="4" ry="4" fill="#fff"/>
+          <circle cx="9" cy="16" r="2.5" fill="#333"/>
+          <circle cx="10" cy="15" r="1" fill="#fff"/>
+          <!-- eyebrows raised -->
+          <path d="M-11 10 Q-7 8 -3 10" stroke="#2c1a0e" stroke-width="1.5" fill="none"/>
+          <path d="M5 10 Q9 8 13 10" stroke="#2c1a0e" stroke-width="1.5" fill="none"/>
+          <!-- smile -->
+          <path d="M-5 24 Q1 30 7 24" stroke="#c0706a" stroke-width="1.5" fill="none"/>
+          <text x="1" y="130" text-anchor="middle" font-size="9" fill="#8070a0" font-family="sans-serif">him</text>
+        </g>
+
+        <!-- GIRL (right) -->
+        <g transform="translate(332,90)">
+          <!-- legs -->
+          <rect x="-9" y="80" width="8" height="30" rx="4" fill="#2c3e50"/>
+          <rect x="3" y="80" width="8" height="30" rx="4" fill="#2c3e50"/>
+          <ellipse cx="-5" cy="111" rx="7" ry="4" fill="#2c1a40"/>
+          <ellipse cx="7" cy="111" rx="7" ry="4" fill="#2c1a40"/>
+          <!-- skirt -->
+          <ellipse cx="1" cy="80" rx="18" ry="8" fill="#ff4d8d"/>
+          <!-- body -->
+          <rect x="-14" y="34" width="30" height="48" rx="8" fill="#ff6b9d"/>
+          <!-- right arm (idle) -->
+          <rect x="16" y="38" width="14" height="7" rx="3" fill="#ff6b9d">
+            <animateTransform attributeName="transform" type="rotate" values="-10,16,42;0,16,42;-10,16,42" dur="1.2s" repeatCount="indefinite"/>
+          </rect>
+          <!-- left arm toward machine -->
+          <rect x="-44" y="38" width="28" height="7" rx="3" fill="#ff6b9d">
+            <animateTransform attributeName="transform" type="rotate" values="20,-14,42;35,-14,42;20,-14,42" dur=".6s" begin=".15s" repeatCount="indefinite"/>
+          </rect>
+          <!-- head -->
+          <circle cx="1" cy="18" r="20" fill="#ffcc99"/>
+          <!-- hair top -->
+          <ellipse cx="1" cy="4" rx="20" ry="12" fill="#2c1a0e"/>
+          <!-- hair long sides -->
+          <rect x="-19" y="2" width="7" height="48" rx="5" fill="#2c1a0e"/>
+          <rect x="13" y="2" width="7" height="48" rx="5" fill="#2c1a0e"/>
+          <!-- eyes with lashes -->
+          <ellipse cx="-7" cy="16" rx="4" ry="4" fill="#fff"/>
+          <circle cx="-7" cy="16" r="2.5" fill="#6b2d4a"/>
+          <circle cx="-6" cy="15" r="1" fill="#fff"/>
+          <ellipse cx="9" cy="16" rx="4" ry="4" fill="#fff"/>
+          <circle cx="9" cy="16" r="2.5" fill="#6b2d4a"/>
+          <circle cx="10" cy="15" r="1" fill="#fff"/>
+          <!-- lashes -->
+          <line x1="-11" y1="12" x2="-13" y2="10" stroke="#2c1a0e" stroke-width="1"/>
+          <line x1="-7" y1="11.5" x2="-7" y2="9" stroke="#2c1a0e" stroke-width="1"/>
+          <line x1="-3" y1="12" x2="-1" y2="10" stroke="#2c1a0e" stroke-width="1"/>
+          <line x1="5" y1="12" x2="3" y2="10" stroke="#2c1a0e" stroke-width="1"/>
+          <line x1="9" y1="11.5" x2="9" y2="9" stroke="#2c1a0e" stroke-width="1"/>
+          <line x1="13" y1="12" x2="15" y2="10" stroke="#2c1a0e" stroke-width="1"/>
+          <!-- blush -->
+          <circle cx="-13" cy="22" r="5" fill="#ffb3c6" opacity=".5"/>
+          <circle cx="15" cy="22" r="5" fill="#ffb3c6" opacity=".5"/>
+          <!-- smile -->
+          <path d="M-5 24 Q1 30 7 24" stroke="#c0706a" stroke-width="1.5" fill="none"/>
+          <text x="1" y="130" text-anchor="middle" font-size="9" fill="#ff6b9d" font-family="sans-serif">her</text>
+        </g>
+
+        <!-- sparkles -->
+        <text x="60" y="100" font-size="14" fill="#ffff00" opacity="0">✨<animate attributeName="opacity" values="0;1;0" dur="1.4s" repeatCount="indefinite"/></text>
+        <text x="370" y="90" font-size="14" fill="#ffff00" opacity="0">⭐<animate attributeName="opacity" values="0;1;0" dur="1.4s" begin=".7s" repeatCount="indefinite"/></text>
+        <text x="210" y="28" font-size="11" fill="#b090b8" text-anchor="middle" font-family="Georgia,serif" font-style="italic">Arcade Time 🕹️</text>
+      </svg>
+      <div class="scene-lbl">Us vs the machine — we always won 🎮</div>
+    </div>
+
+    <!-- EATING -->
+    <div class="scene-box observe" style="transition-delay:.15s">
+      <svg viewBox="0 0 440 240" xmlns="http://www.w3.org/2000/svg">
+        <rect width="440" height="240" fill="#1a0a0a"/>
+        <!-- restaurant ambience -->
+        <rect y="200" width="440" height="40" fill="#120808"/>
+        <ellipse cx="220" cy="90" rx="200" ry="80" fill="#2d0808" opacity=".4"/>
+        <!-- overhead light -->
+        <ellipse cx="220" cy="10" rx="40" ry="8" fill="#ffe0a0" opacity=".3"/>
+        <line x1="220" y1="10" x2="220" y2="50" stroke="#ffe0a0" stroke-width="1" opacity=".3"/>
+
+        <!-- TABLE -->
+        <ellipse cx="220" cy="170" rx="90" ry="20" fill="#4a2010"/>
+        <ellipse cx="220" cy="162" rx="90" ry="20" fill="#5a2c14"/>
+        <!-- table leg -->
+        <rect x="210" y="180" width="20" height="30" rx="4" fill="#3a1a0c"/>
+        <!-- food items on table -->
+        <!-- plate 1 -->
+        <ellipse cx="185" cy="155" rx="22" ry="8" fill="#d4a060"/>
+        <ellipse cx="185" cy="152" rx="19" ry="7" fill="#f5e0b0"/>
+        <circle cx="185" cy="150" r="8" fill="#e06030"/>
+        <!-- plate 2 -->
+        <ellipse cx="255" cy="155" rx="22" ry="8" fill="#d4a060"/>
+        <ellipse cx="255" cy="152" rx="19" ry="7" fill="#f5e0b0"/>
+        <circle cx="255" cy="150" r="8" fill="#d4401c"/>
+        <!-- drinks -->
+        <rect x="212" y="140" width="16" height="20" rx="3" fill="#ff9060" opacity=".8"/>
+        <rect x="216" y="137" width="8" height="5" rx="1" fill="#ffa070" opacity=".9"/>
+
+        <!-- BOY LEFT -->
+        <g transform="translate(120,80)">
+          <rect x="-9" y="80" width="8" height="30" rx="4" fill="#2c3e50"/>
+          <rect x="3" y="80" width="8" height="30" rx="4" fill="#2c3e50"/>
+          <rect x="-14" y="34" width="30" height="48" rx="8" fill="#4a6fa5"/>
+          <!-- right arm with fork (eating animation) -->
+          <g>
+            <rect x="16" y="38" width="24" height="7" rx="3" fill="#4a6fa5">
+              <animateTransform attributeName="transform" type="rotate" values="-25,16,42;-10,16,42;-25,16,42" dur=".9s" repeatCount="indefinite"/>
+            </rect>
+          </g>
+          <!-- left arm resting -->
+          <rect x="-30" y="55" width="18" height="7" rx="3" fill="#4a6fa5"/>
+          <circle cx="1" cy="18" r="20" fill="#ffcc99"/>
+          <ellipse cx="1" cy="4" rx="19" ry="11" fill="#2c1a0e"/>
+          <rect x="-18" y="2" width="6" height="18" rx="3" fill="#2c1a0e"/>
+          <ellipse cx="-7" cy="16" rx="3.5" ry="3.5" fill="#fff"/>
+          <circle cx="-7" cy="16" r="2" fill="#333"/>
+          <ellipse cx="9" cy="16" rx="3.5" ry="3.5" fill="#fff"/>
+          <circle cx="9" cy="16" r="2" fill="#333"/>
+          <!-- happy closed-eye smile (eating) -->
+          <path d="M-5 22 Q1 28 7 22" stroke="#c0706a" stroke-width="2" fill="none"/>
+          <text x="1" y="122" text-anchor="middle" font-size="9" fill="#8070a0" font-family="sans-serif">him</text>
+        </g>
+
+        <!-- GIRL RIGHT -->
+        <g transform="translate(320,80)">
+          <rect x="-9" y="80" width="8" height="30" rx="4" fill="#2c3e50"/>
+          <rect x="3" y="80" width="8" height="30" rx="4" fill="#2c3e50"/>
+          <ellipse cx="1" cy="80" rx="18" ry="8" fill="#ff4d8d"/>
+          <rect x="-14" y="34" width="30" height="48" rx="8" fill="#ff6b9d"/>
+          <!-- left arm eating -->
+          <g>
+            <rect x="-40" y="38" width="24" height="7" rx="3" fill="#ff6b9d">
+              <animateTransform attributeName="transform" type="rotate" values="25,-14,42;10,-14,42;25,-14,42" dur=".9s" begin=".45s" repeatCount="indefinite"/>
+            </rect>
+          </g>
+          <!-- right arm resting -->
+          <rect x="14" y="55" width="18" height="7" rx="3" fill="#ff6b9d"/>
+          <circle cx="1" cy="18" r="20" fill="#ffcc99"/>
+          <ellipse cx="1" cy="4" rx="20" ry="12" fill="#2c1a0e"/>
+          <rect x="-19" y="2" width="7" height="48" rx="5" fill="#2c1a0e"/>
+          <rect x="13" y="2" width="7" height="48" rx="5" fill="#2c1a0e"/>
+          <ellipse cx="-7" cy="16" rx="3.5" ry="4" fill="#fff"/>
+          <circle cx="-7" cy="16" r="2.5" fill="#6b2d4a"/>
+          <ellipse cx="9" cy="16" rx="3.5" ry="4" fill="#fff"/>
+          <circle cx="9" cy="16" r="2.5" fill="#6b2d4a"/>
+          <line x1="-11" y1="12" x2="-13" y2="10" stroke="#2c1a0e" stroke-width="1"/>
+          <line x1="-7" y1="11.5" x2="-7" y2="9" stroke="#2c1a0e" stroke-width="1"/>
+          <line x1="-3" y1="12" x2="-1" y2="10" stroke="#2c1a0e" stroke-width="1"/>
+          <line x1="5" y1="12" x2="3" y2="10" stroke="#2c1a0e" stroke-width="1"/>
+          <line x1="9" y1="11.5" x2="9" y2="9" stroke="#2c1a0e" stroke-width="1"/>
+          <line x1="13" y1="12" x2="15" y2="10" stroke="#2c1a0e" stroke-width="1"/>
+          <circle cx="-13" cy="22" r="5" fill="#ffb3c6" opacity=".5"/>
+          <circle cx="15" cy="22" r="5" fill="#ffb3c6" opacity=".5"/>
+          <path d="M-5 22 Q1 28 7 22" stroke="#c0706a" stroke-width="2" fill="none"/>
+          <text x="1" y="122" text-anchor="middle" font-size="9" fill="#ff6b9d" font-family="sans-serif">her</text>
+        </g>
+
+        <!-- floating hearts -->
+        <text x="195" y="120" font-size="13" fill="#ff6b9d" opacity="0">💕<animate attributeName="opacity" values="0;.8;0" dur="2s" repeatCount="indefinite"/><animate attributeName="y" values="120;90;60" dur="2s" repeatCount="indefinite"/></text>
+        <text x="230" y="110" font-size="11" fill="#ff6b9d" opacity="0">❤️<animate attributeName="opacity" values="0;.8;0" dur="2s" begin="1s" repeatCount="indefinite"/><animate attributeName="y" values="110;80;50" dur="2s" begin="1s" repeatCount="indefinite"/></text>
+        <text x="220" y="28" font-size="11" fill="#b090b8" text-anchor="middle" font-family="Georgia,serif" font-style="italic">Eating Together 🍽️</text>
+      </svg>
+      <div class="scene-lbl">Food hits different with the right person 🍜</div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ══════════ S3: APOLOGY LETTER ══════════ -->
+<section class="screen s-sorry">
+  <div class="sorry-card observe">
+    <h2>Hey Tanu !</h2>
+    <div class="divider"></div>
+    <p>
+      Okay, listen — I know what happened between us wasn't some earth-shattering,
+      movie-level disaster. But your feelings got
+      affected, and that matters. <em>You</em> matter. So here I am.
+    </p>
+    <p>
+      I'm sorry. Not in a dramatic, world-ending way — just in the quiet, sincere,
+      "I genuinely hate that you felt even a little bit bad because of me" kind of way.
+    </p>
+    <div class="qblock">
+      <p>"You're not just my best friend. You are my Pinocchio "</p>
+    </div>
+    <p>
+      And I refuse to let a silly moment get between us. 
+      You're too good for me to let go of. Simple as that.
+    </p>
+  </div>
+</section>
+
+<!-- ══════════ S4: MEMORIES GRID ══════════ -->
+<section class="screen s-mem">
+  <h2 class="stitle">Our <span>Moments</span> 🌸</h2>
+  <p class="ssub">the little things I never want to forget</p>
+  <div class="mgrid">
+
+    <!-- 1: Mall/Arcade -->
+    <div class="mcard observe">
+      <svg viewBox="0 0 100 70" width="100" height="70">
+        <rect width="100" height="70" rx="8" fill="#0d0520"/>
+        <!-- tiny arcade machine -->
+        <rect x="40" y="10" width="22" height="35" rx="3" fill="#1a0835" stroke="#9b59b6" stroke-width="1"/>
+        <rect x="43" y="13" width="16" height="12" rx="2" fill="#001122">
+          <animate attributeName="fill" values="#001122;#002244;#001122" dur="1.2s" repeatCount="indefinite"/>
+        </rect>
+        <!-- boy left -->
+        <circle cx="28" cy="25" r="7" fill="#ffcc99"/>
+        <ellipse cx="28" cy="19" rx="6.5" ry="4" fill="#2c1a0e"/>
+        <rect x="23" y="30" width="10" height="14" rx="3" fill="#4a6fa5"/>
+        <rect x="30" y="31" width="10" height="3" rx="1" fill="#4a6fa5">
+          <animateTransform attributeName="transform" type="rotate" values="-20,30,33;-35,30,33;-20,30,33" dur=".6s" repeatCount="indefinite"/>
+        </rect>
+        <!-- girl right -->
+        <circle cx="72" cy="25" r="7" fill="#ffcc99"/>
+        <ellipse cx="72" cy="19" rx="7" ry="4.5" fill="#2c1a0e"/>
+        <rect x="68" y="25" width="5" height="15" rx="2" fill="#2c1a0e"/>
+        <rect x="67" y="30" width="10" height="14" rx="3" fill="#ff6b9d"/>
+        <rect x="57" y="31" width="10" height="3" rx="1" fill="#ff6b9d">
+          <animateTransform attributeName="transform" type="rotate" values="20,-10,33;35,-10,33;20,-10,33" dur=".6s" repeatCount="indefinite"/>
+        </rect>
+        <text x="50" y="62" text-anchor="middle" font-size="7" fill="#9b59b6" font-family="sans-serif">🕹️ arcade day</text>
+      </svg>
+      <h3>Mall & Arcade Day</h3>
+      <p>Us against every arcade machine in that mall — laughing, competing, eating together. Honestly the perfect kind of day.</p>
+    </div>
+
+    <!-- 2: COD -->
+    <div class="mcard observe">
+      <svg viewBox="0 0 100 70" width="100" height="70">
+        <rect width="100" height="70" rx="8" fill="#0d0520"/>
+        <!-- TV screen -->
+        <rect x="20" y="5" width="60" height="35" rx="4" fill="#0a2040">
+          <animate attributeName="fill" values="#0a2040;#0a3040;#0a2040" dur="1.5s" repeatCount="indefinite"/>
+        </rect>
+        <text x="50" y="25" text-anchor="middle" font-size="7" fill="#00ff88" font-family="monospace">
+          <animate attributeName="fill" values="#00ff88;#ff6b9d;#00ff88" dur="1s" repeatCount="indefinite"/>
+          COD 💥
+        </text>
+        <!-- couch -->
+        <rect x="10" y="45" width="80" height="20" rx="6" fill="#2d1050"/>
+        <!-- boy -->
+        <circle cx="32" cy="42" r="7" fill="#ffcc99"/>
+        <ellipse cx="32" cy="36" rx="6.5" ry="4" fill="#2c1a0e"/>
+        <rect x="27" y="48" width="12" height="12" rx="3" fill="#4a6fa5"/>
+        <!-- controller -->
+        <rect x="37" y="45" width="9" height="5" rx="2" fill="#333">
+          <animateTransform attributeName="transform" type="rotate" values="0,41,47;5,41,47;0,41,47" dur=".5s" repeatCount="indefinite"/>
+        </rect>
+        <!-- girl -->
+        <circle cx="68" cy="42" r="7" fill="#ffcc99"/>
+        <ellipse cx="68" cy="36" rx="7" ry="4.5" fill="#2c1a0e"/>
+        <rect x="64" y="36" width="5" height="15" rx="2" fill="#2c1a0e"/>
+        <rect x="61" y="48" width="12" height="12" rx="3" fill="#ff6b9d"/>
+        <!-- controller -->
+        <rect x="54" y="45" width="9" height="5" rx="2" fill="#333">
+          <animateTransform attributeName="transform" type="rotate" values="0,58,47;-5,58,47;0,58,47" dur=".5s" begin=".25s" repeatCount="indefinite"/>
+        </rect>
+        <text x="50" y="67" text-anchor="middle" font-size="7" fill="#9b59b6" font-family="sans-serif">🎮 gaming sessions</text>
+      </svg>
+      <h3>COD Playing</h3>
+      <p>Screaming at the screen, hyping each other — gaming hits different when it's with you.</p>
+    </div>
+
+    <!-- 3: Hand holding -->
+    <div class="mcard observe">
+      <svg viewBox="0 0 100 70" width="100" height="70">
+        <rect width="100" height="70" rx="8" fill="#0a0118"/>
+        <!-- dark bedroom, stars -->
+        <circle cx="15" cy="12" r="1.5" fill="#fff" opacity=".6"><animate attributeName="opacity" values=".6;1;.6" dur="2s" repeatCount="indefinite"/></circle>
+        <circle cx="80" cy="8" r="1" fill="#fff" opacity=".4"><animate attributeName="opacity" values=".4;1;.4" dur="1.5s" begin=".5s" repeatCount="indefinite"/></circle>
+        <circle cx="55" cy="15" r="1.5" fill="#fff" opacity=".5"><animate attributeName="opacity" values=".5;1;.5" dur="3s" begin="1s" repeatCount="indefinite"/></circle>
+        <!-- bed -->
+        <rect x="5" y="30" width="90" height="30" rx="6" fill="#2d1050"/>
+        <!-- pillows -->
+        <ellipse cx="25" cy="32" rx="14" ry="6" fill="#3d1a60"/>
+        <ellipse cx="75" cy="32" rx="14" ry="6" fill="#4d1a50"/>
+        <!-- boy body under blanket -->
+        <ellipse cx="28" cy="42" rx="16" ry="6" fill="#3a2060"/>
+        <!-- girl body -->
+        <ellipse cx="72" cy="42" rx="16" ry="6" fill="#3a1050"/>
+        <!-- heads -->
+        <circle cx="28" cy="35" r="7" fill="#ffcc99"/>
+        <ellipse cx="28" cy="29" rx="6.5" ry="4" fill="#2c1a0e"/>
+        <circle cx="72" cy="35" r="7" fill="#ffcc99"/>
+        <ellipse cx="72" cy="29" rx="7" ry="4.5" fill="#2c1a0e"/>
+        <rect x="65" y="30" width="5" height="12" rx="2" fill="#2c1a0e"/>
+        <rect x="79" y="30" width="5" height="12" rx="2" fill="#2c1a0e"/>
+        <!-- closed eyes (sleeping) -->
+        <path d="M25 35 Q28 37 31 35" stroke="#2c1a0e" stroke-width="1.2" fill="none"/>
+        <path d="M69 35 Q72 37 75 35" stroke="#2c1a0e" stroke-width="1.2" fill="none"/>
+        <!-- holding hands -->
+        <ellipse cx="50" cy="44" rx="8" ry="4" fill="#ffcc99"/>
+        <!-- ZZZ -->
+        <text x="18" y="22" font-size="7" fill="#b0a0d0" opacity="0">z<animate attributeName="opacity" values="0;.8;0" dur="2s" repeatCount="indefinite"/><animate attributeName="y" values="22;14;6" dur="2s" repeatCount="indefinite"/></text>
+        <text x="76" y="20" font-size="7" fill="#b0a0d0" opacity="0">z<animate attributeName="opacity" values="0;.8;0" dur="2s" begin="1s" repeatCount="indefinite"/><animate attributeName="y" values="20;12;4" dur="2s" begin="1s" repeatCount="indefinite"/></text>
+        <text x="50" y="67" text-anchor="middle" font-size="7" fill="#9b59b6" font-family="sans-serif">🤝 held hands to make feel safe</text>
+      </svg>
+      <h3>Holding Hands to make feel safe</h3>
+      <p>In hospital you drifted off, and I held your hand so you felt safe. That quiet moment is one of the softest memories I carry.</p>
+    </div>
+
+    <!-- 4: HOSPITAL FEEDING (in middle) -->
+    <div class="mcard observe">
+      <svg viewBox="0 0 100 70" width="100" height="70">
+        <rect width="100" height="70" rx="8" fill="#e8f4f0"/>
+        <!-- hospital bed -->
+        <rect x="30" y="25" width="60" height="28" rx="5" fill="#c8e0d8"/>
+        <rect x="30" y="22" width="60" height="8" rx="3" fill="#b0d0c8"/>
+        <!-- blanket -->
+        <rect x="30" y="33" width="60" height="20" rx="4" fill="#d0e8e0"/>
+        <!-- girl lying in bed (head on pillow) -->
+        <circle cx="80" cy="31" r="9" fill="#ffcc99"/>
+        <ellipse cx="80" cy="24" rx="9" ry="5" fill="#2c1a0e"/>
+        <rect x="73" y="22" width="5" height="14" rx="2.5" fill="#2c1a0e"/>
+        <rect x="84" y="22" width="5" height="14" rx="2.5" fill="#2c1a0e"/>
+        <!-- girl's closed eyes (ill/tired) -->
+        <path d="M76 31 Q80 33 84 31" stroke="#c0706a" stroke-width="1" fill="none"/>
+        <!-- IV drip -->
+        <line x1="88" y1="5" x2="88" y2="25" stroke="#aaa" stroke-width="1"/>
+        <rect x="84" y="2" width="8" height="6" rx="2" fill="#c8e0ff"/>
+        <!-- drop animation -->
+        <circle cx="88" cy="18" r="1.5" fill="#88bbff" opacity="0">
+          <animate attributeName="cy" values="10;25" dur="1.5s" repeatCount="indefinite"/>
+          <animate attributeName="opacity" values="0;1;0" dur="1.5s" repeatCount="indefinite"/>
+        </circle>
+        <!-- boy sitting on chair -->
+        <rect x="5" y="38" width="18" height="20" rx="4" fill="#4a6fa5"/>
+        <!-- chair -->
+        <rect x="3" y="48" width="22" height="3" rx="1" fill="#333"/>
+        <rect x="4" y="51" width="4" height="12" rx="2" fill="#333"/>
+        <rect x="19" y="51" width="4" height="12" rx="2" fill="#333"/>
+        <!-- boy head -->
+        <circle cx="14" cy="32" r="8" fill="#ffcc99"/>
+        <ellipse cx="14" cy="26" rx="7.5" ry="4" fill="#2c1a0e"/>
+        <!-- bowl/spoon -->
+        <ellipse cx="32" cy="38" rx="6" ry="3" fill="#f0d080"/>
+        <!-- boy's arm extending with spoon -->
+        <rect x="20" y="34" width="14" height="5" rx="2" fill="#4a6fa5">
+          <animateTransform attributeName="transform" type="rotate" values="-15,20,36;-5,20,36;-15,20,36" dur=".8s" repeatCount="indefinite"/>
+        </rect>
+        <text x="50" y="67" text-anchor="middle" font-size="7" fill="#408060" font-family="sans-serif">🍜 fed her in hospital</text>
+      </svg>
+      <h3>Feeding You in Hospital</h3>
+      <p>You were unwell and I sat right there, feeding you with my own hands, making sure you ate. The most satisfying thing in the world.</p>
+    </div>
+
+    <!-- 5: Head massage -->
+    <div class="mcard observe">
+      <svg viewBox="0 0 100 70" width="100" height="70">
+        <rect width="100" height="70" rx="8" fill="#1a0a2e"/>
+        <!-- girl sitting on cushion -->
+        <ellipse cx="50" cy="62" rx="22" ry="7" fill="#3d1050"/>
+        <!-- girl body -->
+        <rect x="38" y="38" width="24" height="22" rx="6" fill="#ff6b9d"/>
+        <ellipse cx="50" cy="60" rx="18" ry="7" fill="#ff4d8d"/>
+        <!-- girl legs crossed -->
+        <ellipse cx="42" cy="62" rx="9" ry="5" fill="#ff4d8d"/>
+        <ellipse cx="58" cy="62" rx="9" ry="5" fill="#ff4d8d"/>
+        <!-- girl head -->
+        <circle cx="50" cy="28" r="11" fill="#ffcc99"/>
+        <ellipse cx="50" cy="20" rx="11" ry="6" fill="#2c1a0e"/>
+        <rect x="40" y="19" width="5" height="24" rx="3" fill="#2c1a0e"/>
+        <rect x="56" y="19" width="5" height="24" rx="3" fill="#2c1a0e"/>
+        <!-- girl eyes closed (relaxed) -->
+        <path d="M46 28 Q50 30 54 28" stroke="#c0706a" stroke-width="1.2" fill="none"/>
+        <!-- blush -->
+        <circle cx="43" cy="31" r="4" fill="#ffb3c6" opacity=".6"/>
+        <circle cx="57" cy="31" r="4" fill="#ffb3c6" opacity=".6"/>
+        <!-- boy's hands on her head (massage) -->
+        <ellipse cx="42" cy="22" rx="6" ry="4" fill="#ffcc99">
+          <animateTransform attributeName="transform" type="rotate" values="0,42,22;15,42,22;0,42,22;-15,42,22;0,42,22" dur="1.2s" repeatCount="indefinite"/>
+        </ellipse>
+        <ellipse cx="58" cy="22" rx="6" ry="4" fill="#ffcc99">
+          <animateTransform attributeName="transform" type="rotate" values="0,58,22;-15,58,22;0,58,22;15,58,22;0,58,22" dur="1.2s" begin=".6s" repeatCount="indefinite"/>
+        </ellipse>
+        <!-- sparkles around head -->
+        <text x="30" y="15" font-size="8" opacity="0">✨<animate attributeName="opacity" values="0;1;0" dur="1.5s" repeatCount="indefinite"/></text>
+        <text x="62" y="12" font-size="8" opacity="0">⭐<animate attributeName="opacity" values="0;1;0" dur="1.5s" begin=".75s" repeatCount="indefinite"/></text>
+        <text x="50" y="67" text-anchor="middle" font-size="7" fill="#ff6b9d" font-family="sans-serif">✨ head massage</text>
+      </svg>
+      <h3>Head Massage</h3>
+      <p>You'd close your eyes and trust me completely. Those quiet moments where the whole world just paused — I'd go back to them in a heartbeat.</p>
+    </div>
+
+    <!-- 6: Earrings -->
+    <div class="mcard observe">
+      <svg viewBox="0 0 100 70" width="100" height="70">
+        <rect width="100" height="70" rx="8" fill="#1a0a2e"/>
+        <!-- mirror -->
+        <rect x="30" y="5" width="35" height="45" rx="8" fill="#2d1050" stroke="#9b59b6" stroke-width="1"/>
+        <rect x="33" y="8" width="29" height="39" rx="6" fill="#1a0a3e"/>
+        <!-- reflection glow -->
+        <ellipse cx="47" cy="27" rx="12" ry="16" fill="#3d1a60" opacity=".4"/>
+        <!-- girl sitting (reflection in mirror) -->
+        <circle cx="47" cy="22" r="8" fill="#ffcc99" opacity=".7"/>
+        <ellipse cx="47" cy="16" rx="8" ry="4.5" fill="#2c1a0e" opacity=".7"/>
+        <rect x="40" y="15" width="4" height="16" rx="2" fill="#2c1a0e" opacity=".7"/>
+        <rect x="51" y="15" width="4" height="16" rx="2" fill="#2c1a0e" opacity=".7"/>
+        <!-- girl sitting in front (from behind) -->
+        <circle cx="47" cy="48" r="9" fill="#ffcc99"/>
+        <ellipse cx="47" cy="41" rx="9" ry="5" fill="#2c1a0e"/>
+        <rect x="38" y="40" width="5" height="20" rx="3" fill="#2c1a0e"/>
+        <rect x="51" y="40" width="5" height="20" rx="3" fill="#2c1a0e"/>
+        <!-- boy's hands near ear (putting earring) -->
+        <ellipse cx="37" cy="49" rx="5" ry="3.5" fill="#ffcc99">
+          <animateTransform attributeName="transform" type="translate" values="0,0;1,-1;0,0" dur=".8s" repeatCount="indefinite"/>
+        </ellipse>
+        <!-- earring sparkle -->
+        <circle cx="39" cy="49" r="2" fill="#f0c060" opacity="0">
+          <animate attributeName="opacity" values="0;1;0" dur=".8s" repeatCount="indefinite"/>
+        </circle>
+        <text x="15" y="22" font-size="6" fill="#f0c060" opacity="0">✨<animate attributeName="opacity" values="0;1;0" dur="1s" repeatCount="indefinite"/></text>
+        <text x="50" y="67" text-anchor="middle" font-size="7" fill="#9b59b6" font-family="sans-serif">💎 putting earrings on her</text>
+      </svg>
+      <h3>Putting Earrings On You</h3>
+      <p>My clumsy hands, you were concerned for wearing it proper. You looked absolutely beautiful. You always do.</p>
+    </div>
+
+    <!-- 7: Chaddi gang -->
+    <div class="mcard observe">
+      <svg viewBox="0 0 100 70" width="100" height="70">
+        <rect width="100" height="70" rx="8" fill="#0d0520"/>
+        <!-- two characters side by side -->
+        <circle cx="38" cy="28" r="10" fill="#ffcc99"/>
+        <ellipse cx="38" cy="20" rx="9" ry="5" fill="#2c1a0e"/>
+        <rect x="30" y="37" width="18" height="20" rx="5" fill="#4a6fa5"/>
+        <!-- big smile -->
+        <path d="M34 30 Q38 35 42 30" stroke="#c0706a" stroke-width="1.5" fill="none"/>
+        <circle cx="62" cy="28" r="10" fill="#ffcc99"/>
+        <ellipse cx="62" cy="20" rx="10" ry="5.5" fill="#2c1a0e"/>
+        <rect x="55" y="20" width="4" height="18" rx="2" fill="#2c1a0e"/>
+        <rect x="64" y="20" width="4" height="18" rx="2" fill="#2c1a0e"/>
+        <rect x="54" y="37" width="18" height="20" rx="5" fill="#ff6b9d"/>
+        <circle cx="55" cy="30" r="4" fill="#ffb3c6" opacity=".5"/>
+        <circle cx="69" cy="30" r="4" fill="#ffb3c6" opacity=".5"/>
+        <path d="M58 30 Q62 35 66 30" stroke="#c0706a" stroke-width="1.5" fill="none"/>
+        <!-- speech bubble -->
+        <rect x="12" y="5" width="30" height="14" rx="5" fill="#2d1050"/>
+        <polygon points="22,19 18,24 28,19" fill="#2d1050"/>
+        <text x="27" y="15" text-anchor="middle" font-size="5.5" fill="#ff6b9d">lol 😂</text>
+        <text x="50" y="67" text-anchor="middle" font-size="7" fill="#9b59b6" font-family="sans-serif">👫 chaddi gang talks</text>
+      </svg>
+      <h3>Chaddi Gang Talks</h3>
+      <p>Those conversations only we could have — talking about everything and nothing, our own little world. Pure gold.</p>
+    </div>
+
+    <!-- 8: Water splash -->
+    <div class="mcard observe">
+      <svg viewBox="0 0 100 70" width="100" height="70">
+        <rect width="100" height="70" rx="8" fill="#0a1a2e"/>
+        <!-- boy (shocked) -->
+        <circle cx="35" cy="28" r="10" fill="#ffcc99"/>
+        <ellipse cx="35" cy="20" rx="9" ry="5" fill="#2c1a0e"/>
+        <rect x="27" y="37" width="18" height="20" rx="5" fill="#4a6fa5"/>
+        <!-- shocked wide eyes -->
+        <circle cx="31" cy="27" r="3.5" fill="#fff"/>
+        <circle cx="31" cy="27" r="2" fill="#333"/>
+        <circle cx="39" cy="27" r="3.5" fill="#fff"/>
+        <circle cx="39" cy="27" r="2" fill="#333"/>
+        <!-- O mouth -->
+        <circle cx="35" cy="32" r="2.5" fill="#c0706a"/>
+        <!-- water drops animated -->
+        <circle cx="35" cy="20" r="2" fill="#88ccff" opacity="0"><animate attributeName="cx" values="35;22;18" dur=".8s" repeatCount="indefinite"/><animate attributeName="cy" values="20;12;8" dur=".8s" repeatCount="indefinite"/><animate attributeName="opacity" values="0;.9;0" dur=".8s" repeatCount="indefinite"/></circle>
+        <circle cx="35" cy="20" r="2" fill="#88ccff" opacity="0"><animate attributeName="cx" values="35;48;52" dur=".8s" begin=".2s" repeatCount="indefinite"/><animate attributeName="cy" values="20;12;8" dur=".8s" begin=".2s" repeatCount="indefinite"/><animate attributeName="opacity" values="0;.9;0" dur=".8s" begin=".2s" repeatCount="indefinite"/></circle>
+        <circle cx="35" cy="20" r="1.5" fill="#88ccff" opacity="0"><animate attributeName="cx" values="35;28;24" dur=".8s" begin=".4s" repeatCount="indefinite"/><animate attributeName="cy" values="20;28;34" dur=".8s" begin=".4s" repeatCount="indefinite"/><animate attributeName="opacity" values="0;.9;0" dur=".8s" begin=".4s" repeatCount="indefinite"/></circle>
+        <!-- girl laughing -->
+        <circle cx="72" cy="28" r="10" fill="#ffcc99"/>
+        <ellipse cx="72" cy="20" rx="10" ry="5.5" fill="#2c1a0e"/>
+        <rect x="65" y="20" width="4" height="18" rx="2" fill="#2c1a0e"/>
+        <rect x="75" y="20" width="4" height="18" rx="2" fill="#2c1a0e"/>
+        <rect x="64" y="37" width="18" height="20" rx="5" fill="#ff6b9d"/>
+        <circle cx="66" cy="30" r="4" fill="#ffb3c6" opacity=".5"/>
+        <circle cx="78" cy="30" r="4" fill="#ffb3c6" opacity=".5"/>
+        <!-- laugh - open mouth smile -->
+        <path d="M67 30 Q72 37 77 30" stroke="#c0706a" stroke-width="1.5" fill="#c0706a" fill-opacity=".3"/>
+        <!-- girl holding cup -->
+        <rect x="56" y="40" width="8" height="10" rx="2" fill="#88ccff" opacity=".7"/>
+        <text x="50" y="67" text-anchor="middle" font-size="7" fill="#88ccff" font-family="sans-serif">💦 water splash!</text>
+      </svg>
+      <h3>You Splashed Water on Me</h3>
+      <p>Out of nowhere — splash. That shriek of laughter from you while I stood there dripping. I was annoyed for exactly 2 seconds.</p>
+    </div>
+
+    <!-- 9: Horror talks -->
+    <div class="mcard observe">
+      <svg viewBox="0 0 100 70" width="100" height="70">
+        <rect width="100" height="70" rx="8" fill="#050510"/>
+        <!-- atmosphere dots -->
+        <circle cx="15" cy="10" r="1" fill="#fff" opacity=".3"><animate attributeName="opacity" values=".3;.8;.3" dur="2s" repeatCount="indefinite"/></circle>
+        <circle cx="85" cy="8" r="1" fill="#fff" opacity=".2"><animate attributeName="opacity" values=".2;.7;.2" dur="3s" begin=".5s" repeatCount="indefinite"/></circle>
+        <!-- ghost floating -->
+        <g>
+          <animateTransform attributeName="transform" type="translate" values="0,0;0,-4;0,0" dur="2s" repeatCount="indefinite"/>
+          <ellipse cx="50" cy="14" rx="9" ry="11" fill="rgba(210,210,255,0.18)"/>
+          <circle cx="46" cy="12" r="2" fill="rgba(200,200,255,0.5)"/>
+          <circle cx="54" cy="12" r="2" fill="rgba(200,200,255,0.5)"/>
+          <path d="M42 19 Q46 23 50 19 Q54 23 58 19 L58 22 Q54 19 50 22 Q46 19 42 22 Z" fill="rgba(210,210,255,0.18)"/>
+        </g>
+        <!-- BOY (scared, shaking) -->
+        <g>
+          <animateTransform attributeName="transform" type="translate" values="0,0;1.5,0;-1.5,0;1,0;0,0" dur=".22s" repeatCount="indefinite"/>
+          <rect x="15" y="48" width="14" height="15" rx="4" fill="#4a6fa5"/>
+          <circle cx="22" cy="40" r="8" fill="#ffcc99"/>
+          <ellipse cx="22" cy="34" rx="7" ry="4" fill="#2c1a0e"/>
+          <ellipse cx="18" cy="39" rx="3.5" ry="4" fill="#fff"/>
+          <circle cx="18" cy="40" r="2.5" fill="#333"/>
+          <circle cx="19" cy="39" r="1" fill="#fff"/>
+          <ellipse cx="26" cy="39" rx="3.5" ry="4" fill="#fff"/>
+          <circle cx="26" cy="40" r="2.5" fill="#333"/>
+          <circle cx="27" cy="39" r="1" fill="#fff"/>
+          <ellipse cx="22" cy="45" rx="2.5" ry="2" fill="#b06060"/>
+          <!-- sweat drop -->
+          <ellipse cx="31" cy="36" rx="1.5" ry="2.2" fill="#88bbff" opacity=".8">
+            <animate attributeName="cy" values="36;40;36" dur="1s" repeatCount="indefinite"/>
+            <animate attributeName="opacity" values=".8;0;.8" dur="1s" repeatCount="indefinite"/>
+          </ellipse>
+        </g>
+        <!-- GIRL (storyteller, dramatic) -->
+        <g transform="translate(72,40)">
+          <rect x="-8" y="9" width="16" height="16" rx="4" fill="#ff6b9d"/>
+          <circle cx="0" cy="0" r="8" fill="#ffcc99"/>
+          <ellipse cx="0" cy="-6" rx="8" ry="4.5" fill="#2c1a0e"/>
+          <rect x="-8" y="-7" width="4" height="20" rx="2.5" fill="#2c1a0e"/>
+          <rect x="5" y="-7" width="4" height="20" rx="2.5" fill="#2c1a0e"/>
+          <ellipse cx="-3.5" cy="-1" rx="3" ry="3.5" fill="#fff"/>
+          <circle cx="-3.5" cy="-1" r="2" fill="#6b2d4a"/>
+          <ellipse cx="3.5" cy="-1" rx="3" ry="3.5" fill="#fff"/>
+          <circle cx="3.5" cy="-1" r="2" fill="#6b2d4a"/>
+          <ellipse cx="0" cy="5" rx="3" ry="2.5" fill="#c0706a"/>
+          <circle cx="-8" cy="3" r="3" fill="#ffb3c6" opacity=".5"/>
+          <circle cx="8" cy="3" r="3" fill="#ffb3c6" opacity=".5"/>
+          <!-- dramatic pointing arm -->
+          <rect x="-20" y="12" width="14" height="5" rx="2.5" fill="#ff6b9d">
+            <animateTransform attributeName="transform" type="rotate" values="-30,-6,14;-45,-6,14;-30,-6,14" dur=".8s" repeatCount="indefinite"/>
+          </rect>
+        </g>
+        <!-- candle -->
+        <rect x="47" y="54" width="6" height="10" rx="1" fill="#e8c080"/>
+        <ellipse cx="50" cy="54" rx="2" ry="3" fill="#ff8020">
+          <animate attributeName="rx" values="2;1.2;2.5;2" dur=".4s" repeatCount="indefinite"/>
+          <animate attributeName="ry" values="3;4;2;3" dur=".4s" repeatCount="indefinite"/>
+        </ellipse>
+        <text x="50" y="67" text-anchor="middle" font-size="7" fill="#8070b0" font-family="sans-serif">👻 horror stories</text>
+      </svg>
+      <h3>Your Horror Talks 👻</h3>
+      <p>You'd lean in, drop your voice, and start one of those stories — and I'd act totally unbothered. I was absolutely not unbothered. You knew. You always knew.</p>
+    </div>
+
+  </div>
+</section>
+
+<!-- ══════════ S5: WHAT I MISS ══════════ -->
+<section class="screen s-scene" style="background:radial-gradient(ellipse at 50% 80%,#2d0038,#0d0520 70%)">
+  <h2 class="stitle">What I <span>Miss</span></h2>
+  <p class="ssub">every. single. day.</p>
+  <div style="max-width:640px;width:100%;position:relative;padding-left:40px">
+    <div style="position:absolute;left:14px;top:0;bottom:0;width:2px;background:linear-gradient(180deg,transparent,#ff6b9d,#9b59b6,transparent)"></div>
+
+    <div class="tl observe" style="position:relative;margin-bottom:32px;opacity:0;transform:translateX(-20px);transition:opacity .6s,transform .6s">
+      <div style="position:absolute;left:-33px;top:6px;width:16px;height:16px;border-radius:50%;background:#ff6b9d;box-shadow:0 0 12px #ff6b9d;border:3px solid #1a0a1e"></div>
+      <div style="background:rgba(255,255,255,.04);border:1px solid rgba(255,107,157,.2);border-radius:14px;padding:16px 18px">
+        <span style="font-size:1.4rem;display:block;margin-bottom:5px">😂</span>
+        <h4 style="font-family:'Playfair Display',serif;color:#ff6b9d;margin-bottom:4px">Your Laugh</h4>
+        <p style="color:#c8a8d0;font-size:.88rem;line-height:1.6">That laugh that starts quiet and then absolutely explodes. The one I can always make happen.</p>
+      </div>
+    </div>
+
+    <div class="tl observe" style="position:relative;margin-bottom:32px;opacity:0;transform:translateX(-20px);transition:opacity .6s .1s,transform .6s .1s">
+      <div style="position:absolute;left:-33px;top:6px;width:16px;height:16px;border-radius:50%;background:#ff6b9d;box-shadow:0 0 12px #ff6b9d;border:3px solid #1a0a1e"></div>
+      <div style="background:rgba(255,255,255,.04);border:1px solid rgba(255,107,157,.2);border-radius:14px;padding:16px 18px">
+        <span style="font-size:1.4rem;display:block;margin-bottom:5px">🕹️</span>
+        <h4 style="font-family:'Playfair Display',serif;color:#ff6b9d;margin-bottom:4px">Arcade & Mall Days</h4>
+        <p style="color:#c8a8d0;font-size:.88rem;line-height:1.6">Wandering the mall with you, playing every game, eating whatever we felt like. No plan, just us.</p>
+      </div>
+    </div>
+
+    <div class="tl observe" style="position:relative;margin-bottom:32px;opacity:0;transform:translateX(-20px);transition:opacity .6s .2s,transform .6s .2s">
+      <div style="position:absolute;left:-33px;top:6px;width:16px;height:16px;border-radius:50%;background:#ff6b9d;box-shadow:0 0 12px #ff6b9d;border:3px solid #1a0a1e"></div>
+      <div style="background:rgba(255,255,255,.04);border:1px solid rgba(255,107,157,.2);border-radius:14px;padding:16px 18px">
+        <span style="font-size:1.4rem;display:block;margin-bottom:5px">🤗</span>
+        <h4 style="font-family:'Playfair Display',serif;color:#ff6b9d;margin-bottom:4px">Just Being Around You</h4>
+        <p style="color:#c8a8d0;font-size:.88rem;line-height:1.6">No agenda, no big plans. Just existing in the same space and somehow that was always enough.</p>
+      </div>
+    </div>
+
+    <div class="tl observe" style="position:relative;margin-bottom:32px;opacity:0;transform:translateX(-20px);transition:opacity .6s .3s,transform .6s .3s">
+      <div style="position:absolute;left:-33px;top:6px;width:16px;height:16px;border-radius:50%;background:#ff6b9d;box-shadow:0 0 12px #ff6b9d;border:3px solid #1a0a1e"></div>
+      <div style="background:rgba(255,255,255,.04);border:1px solid rgba(255,107,157,.2);border-radius:14px;padding:16px 18px">
+        <span style="font-size:1.4rem;display:block;margin-bottom:5px">💌</span>
+        <h4 style="font-family:'Playfair Display',serif;color:#ff6b9d;margin-bottom:4px">Being Your Person</h4>
+        <p style="color:#c8a8d0;font-size:.88rem;line-height:1.6">The one you came to first. The one you trusted. I want to earn that back more than anything.</p>
+      </div>
+    </div>
+
+    <div class="tl observe" style="position:relative;margin-bottom:32px;opacity:0;transform:translateX(-20px);transition:opacity .6s .4s,transform .6s .4s">
+      <div style="position:absolute;left:-33px;top:6px;width:16px;height:16px;border-radius:50%;background:#ff6b9d;box-shadow:0 0 12px #ff6b9d;border:3px solid #1a0a1e"></div>
+      <div style="background:rgba(255,255,255,.04);border:1px solid rgba(255,107,157,.2);border-radius:14px;padding:16px 18px">
+        <span style="font-size:1.4rem;display:block;margin-bottom:5px">🎮</span>
+        <h4 style="font-family:'Playfair Display',serif;color:#ff6b9d;margin-bottom:4px">COD Rage & Gaming Sessions</h4>
+        <p style="color:#c8a8d0;font-size:.88rem;line-height:1.6">You getting irrationally competitive, me pretending I wasn't also irrationally competitive — those sessions were chaotic and honestly perfect.</p>
+      </div>
+    </div>
+
+    <div class="tl observe" style="position:relative;margin-bottom:32px;opacity:0;transform:translateX(-20px);transition:opacity .6s .5s,transform .6s .5s">
+      <div style="position:absolute;left:-33px;top:6px;width:16px;height:16px;border-radius:50%;background:#ff6b9d;box-shadow:0 0 12px #ff6b9d;border:3px solid #1a0a1e"></div>
+      <div style="background:rgba(255,255,255,.04);border:1px solid rgba(255,107,157,.2);border-radius:14px;padding:16px 18px">
+        <span style="font-size:1.4rem;display:block;margin-bottom:5px">✨</span>
+        <h4 style="font-family:'Playfair Display',serif;color:#ff6b9d;margin-bottom:4px">The Quiet Moments</h4>
+        <p style="color:#c8a8d0;font-size:.88rem;line-height:1.6">Head massages. Holding hands. Doing absolutely nothing at all. The moments that needed no words — I miss those the most.</p>
+      </div>
+    </div>
+
+    <div class="tl observe" style="position:relative;margin-bottom:32px;opacity:0;transform:translateX(-20px);transition:opacity .6s .6s,transform .6s .6s">
+      <div style="position:absolute;left:-33px;top:6px;width:16px;height:16px;border-radius:50%;background:#ff6b9d;box-shadow:0 0 12px #ff6b9d;border:3px solid #1a0a1e"></div>
+      <div style="background:rgba(255,255,255,.04);border:1px solid rgba(255,107,157,.2);border-radius:14px;padding:16px 18px">
+        <span style="font-size:1.4rem;display:block;margin-bottom:5px">👻</span>
+        <h4 style="font-family:'Playfair Display',serif;color:#ff6b9d;margin-bottom:4px">That Horror scene </h4>
+        <p style="color:#c8a8d0;font-size:.88rem;line-height:1.6">Leaning in, voice dropping, eyes going wide before the scary part — I'd act completely unbothered.</p>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ══════════ S6: SPEAK UP ══════════ -->
+<section class="screen s-speak">
+  <h2 class="stitle">Next Time — <span>Speak Up</span> 🗣️</h2>
+  <p class="ssub">promise me this one thing</p>
+
+  <div class="emo-row">
+    <div class="emo-pill observe" style="transition-delay:.05s"><span class="e">😊</span> Happy → tell me</div>
+    <div class="emo-pill observe" style="transition-delay:.05s"><span class="e">🤩</span> Impressed → tell me</div>
+    <div class="emo-pill observe" style="transition-delay:.1s"><span class="e">😢</span> Sad → tell me</div>
+    <div class="emo-pill observe" style="transition-delay:.15s"><span class="e">😤</span> Frustrated → tell me</div>
+    <div class="emo-pill observe" style="transition-delay:.2s"><span class="e">😑</span> Bored → tell me</div>
+    <div class="emo-pill observe" style="transition-delay:.25s"><span class="e">😠</span> Angry → tell me</div>
+    <div class="emo-pill observe" style="transition-delay:.3s"><span class="e">😰</span> Worried → tell me</div>
+    <div class="emo-pill observe" style="transition-delay:.35s"><span class="e">🤩</span> Excited → tell me</div>
+    <div class="emo-pill observe" style="transition-delay:.4s"><span class="e">💭</span> Anything → tell me</div>
+  </div>
+
+  <div class="speak-card observe">
+    <h2>Whatever You Feel — Just Say It</h2>
+    <p>
+      If something I do makes you happy — tell me. It'll make my whole day.<br/>
+      If something I do bothers you — tell me <em>right then</em>. Don't carry it quietly.
+      Don't let it sit and grow into something it doesn't need to be.
+    </p>
+    <p>
+      I am <em>right here</em>. I am not going anywhere. I am not going to judge you, I am
+      not going to get defensive, I am not going to make you feel bad for feeling things.
+      I just want to know — so I can be better for you.
+    </p>
+    <p>
+      Unsaid things are what create distance. And I will not let distance grow between us
+      over something we could have just talked about.
+    </p>
+    <p class="dont-lose">I don't want to lose you.</p>
+  </div>
+</section>
+
+<!-- ══════════ S7: DECLARATION ══════════ -->
+<section class="screen s-declare">
+  <div class="declare-card observe">
+    <h2 class="declare-title">I Am Not Going To Give Up On You 💕</h2>
+    <div class="divider"></div>
+    <p class="declare-line">
+      Not over one small thing. Not over ten. Not that easily.
+      You matter way too much to me — and this bond means way too much to me —
+      for me to just step back because of one rough patch.
+      That's not how this works. That's not how <em>we</em> work.
+    </p>
+    <p class="declare-line">
+      And there's something else I need you to hear and actually keep with you.
+      Something I want you to remember next time you hesitate to say something:
+    </p>
+    <div class="qblock" style="text-align:left;margin:18px 0">
+      <p>Next time the thought appears — "With what right should I speak?" — stop right there. Cross it out. Delete it completely from your head.</p>
+    </div>
+    <p class="declare-line">
+      You don't need to <em>earn</em> the right to talk to me or to share with me.
+      You don't need to think before share. You don't need the perfect words or the perfect timing.
+      You just open your mouth, and I'll be right there. Every single time.
+    </p>
+    <div class="declare-highlight">
+      You have all the rights.<br/>
+      You know it. You Own it.<br/>
+      And I'm declaring it again — right here, right now:
+    </div>
+    <div class="declare-stamp observe">
+       You own those rights. Fully. Always. 
+    </div>
+  </div>
+</section>
+
+<!-- ══════════ S8: STAY TOGETHER GROW TOGETHER ══════════ -->
+<section class="screen s-grow">
+  <h2 class="stitle" style="margin-bottom:10px">Stay Together</h2>
+  <h2 class="stitle" style="margin-bottom:10px"><span>Grow Together</span> 🌱</h2>
+  <p class="ssub" style="margin-bottom:32px">like that movie you just watched</p>
+
+  <!-- walking couple SVG -->
+  <div class="grow-svg observe">
+    <svg viewBox="0 0 480 220" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <radialGradient id="horizonGlow" cx="50%" cy="100%" r="60%">
+          <stop offset="0%" stop-color="#ff6b9d" stop-opacity=".3"/>
+          <stop offset="100%" stop-color="#1a1050" stop-opacity="0"/>
+        </radialGradient>
+      </defs>
+      <!-- sky -->
+      <rect width="480" height="220" fill="#0a0530"/>
+      <!-- horizon glow -->
+      <rect y="140" width="480" height="80" fill="url(#horizonGlow)"/>
+      <!-- stars -->
+      <circle cx="30" cy="20" r="1.5" fill="#fff" opacity=".6"><animate attributeName="opacity" values=".6;1;.6" dur="2s" repeatCount="indefinite"/></circle>
+      <circle cx="100" cy="40" r="1" fill="#fff" opacity=".5"><animate attributeName="opacity" values=".5;1;.5" dur="3s" begin=".5s" repeatCount="indefinite"/></circle>
+      <circle cx="380" cy="15" r="1.5" fill="#fff" opacity=".7"><animate attributeName="opacity" values=".7;1;.7" dur="1.8s" begin="1s" repeatCount="indefinite"/></circle>
+      <circle cx="430" cy="50" r="1" fill="#fff" opacity=".4"><animate attributeName="opacity" values=".4;1;.4" dur="2.5s" begin=".3s" repeatCount="indefinite"/></circle>
+      <circle cx="200" cy="30" r="1" fill="#fff" opacity=".6"><animate attributeName="opacity" values=".6;1;.6" dur="2.2s" begin=".8s" repeatCount="indefinite"/></circle>
+      <circle cx="300" cy="25" r="1.5" fill="#fff" opacity=".5"><animate attributeName="opacity" values=".5;1;.5" dur="3s" begin="1.5s" repeatCount="indefinite"/></circle>
+      <!-- path forward -->
+      <path d="M140,210 L210,150 L270,150 L340,210 Z" fill="#1a1050"/>
+      <path d="M200,210 L225,150 L255,150 L280,210 Z" fill="#2a1860"/>
+      <!-- path center line -->
+      <line x1="240" y1="210" x2="240" y2="150" stroke="#ff6b9d" stroke-width="1" stroke-dasharray="6,4" opacity=".4"/>
+      <!-- glow at end of path -->
+      <ellipse cx="240" cy="148" rx="30" ry="10" fill="#ff6b9d" opacity=".2">
+        <animate attributeName="opacity" values=".1;.3;.1" dur="2s" repeatCount="indefinite"/>
+        <animate attributeName="rx" values="25;35;25" dur="2s" repeatCount="indefinite"/>
+      </ellipse>
+      <!-- stars along path -->
+      <text x="220" y="175" font-size="9" fill="#f0c060" opacity="0">✨<animate attributeName="opacity" values="0;.8;0" dur="2s" repeatCount="indefinite"/></text>
+      <text x="252" y="168" font-size="9" fill="#f0c060" opacity="0">⭐<animate attributeName="opacity" values="0;.8;0" dur="2s" begin="1s" repeatCount="indefinite"/></text>
+      <text x="236" y="158" font-size="9" fill="#ff6b9d" opacity="0">💕<animate attributeName="opacity" values="0;.8;0" dur="2.5s" begin=".5s" repeatCount="indefinite"/></text>
+
+      <!-- ground -->
+      <rect y="195" width="480" height="25" fill="#0a0320"/>
+      <!-- ground glow line -->
+      <line x1="0" y1="196" x2="480" y2="196" stroke="#9b59b6" stroke-width=".5" opacity=".3"/>
+
+      <!-- WALKING COUPLE (animated bob) -->
+      <g>
+        <animateTransform attributeName="transform" type="translate" values="0,0;0,-4;0,0" dur=".9s" repeatCount="indefinite"/>
+
+        <!-- BOY -->
+        <g transform="translate(190, 90)">
+          <!-- legs (walk cycle) -->
+          <rect x="-9" y="82" width="9" height="30" rx="4" fill="#2c3e50">
+            <animateTransform attributeName="transform" type="rotate" values="-10,-4,82;10,-4,82;-10,-4,82" dur=".9s" repeatCount="indefinite"/>
+          </rect>
+          <rect x="2" y="82" width="9" height="30" rx="4" fill="#2c3e50">
+            <animateTransform attributeName="transform" type="rotate" values="10,6,82;-10,6,82;10,6,82" dur=".9s" repeatCount="indefinite"/>
+          </rect>
+          <!-- body -->
+          <rect x="-15" y="36" width="32" height="48" rx="8" fill="#4a6fa5"/>
+          <!-- arms swing -->
+          <rect x="-28" y="40" width="15" height="8" rx="4" fill="#4a6fa5">
+            <animateTransform attributeName="transform" type="rotate" values="20,-14,44;-20,-14,44;20,-14,44" dur=".9s" repeatCount="indefinite"/>
+          </rect>
+          <rect x="15" y="40" width="15" height="8" rx="4" fill="#4a6fa5">
+            <animateTransform attributeName="transform" type="rotate" values="-20,22,44;20,22,44;-20,22,44" dur=".9s" repeatCount="indefinite"/>
+          </rect>
+          <!-- head -->
+          <circle cx="1" cy="18" r="21" fill="#ffcc99"/>
+          <ellipse cx="1" cy="3" rx="19" ry="11" fill="#2c1a0e"/>
+          <rect x="-18" y="1" width="6" height="20" rx="3" fill="#2c1a0e"/>
+          <!-- eyes (happy) -->
+          <ellipse cx="-7" cy="16" rx="4" ry="4" fill="#fff"/>
+          <circle cx="-7" cy="16" r="2.5" fill="#333"/>
+          <circle cx="-6" cy="15" r="1" fill="#fff"/>
+          <ellipse cx="9" cy="16" rx="4" ry="4" fill="#fff"/>
+          <circle cx="9" cy="16" r="2.5" fill="#333"/>
+          <circle cx="10" cy="15" r="1" fill="#fff"/>
+          <path d="M-5 24 Q1 30 7 24" stroke="#c0706a" stroke-width="1.5" fill="none"/>
+          <text x="1" y="130" text-anchor="middle" font-size="9" fill="#8070a0" font-family="sans-serif">him</text>
+        </g>
+
+        <!-- GIRL -->
+        <g transform="translate(290, 90)">
+          <!-- legs walk -->
+          <rect x="-9" y="82" width="9" height="30" rx="4" fill="#2c3e50">
+            <animateTransform attributeName="transform" type="rotate" values="10,-4,82;-10,-4,82;10,-4,82" dur=".9s" repeatCount="indefinite"/>
+          </rect>
+          <rect x="2" y="82" width="9" height="30" rx="4" fill="#2c3e50">
+            <animateTransform attributeName="transform" type="rotate" values="-10,6,82;10,6,82;-10,6,82" dur=".9s" repeatCount="indefinite"/>
+          </rect>
+          <!-- skirt -->
+          <ellipse cx="1" cy="83" rx="20" ry="9" fill="#ff4d8d"/>
+          <!-- body -->
+          <rect x="-15" y="36" width="32" height="48" rx="8" fill="#ff6b9d"/>
+          <!-- arms swing -->
+          <rect x="-28" y="40" width="15" height="8" rx="4" fill="#ff6b9d">
+            <animateTransform attributeName="transform" type="rotate" values="-20,-14,44;20,-14,44;-20,-14,44" dur=".9s" repeatCount="indefinite"/>
+          </rect>
+          <rect x="15" y="40" width="15" height="8" rx="4" fill="#ff6b9d">
+            <animateTransform attributeName="transform" type="rotate" values="20,22,44;-20,22,44;20,22,44" dur=".9s" repeatCount="indefinite"/>
+          </rect>
+          <!-- head -->
+          <circle cx="1" cy="18" r="21" fill="#ffcc99"/>
+          <ellipse cx="1" cy="3" rx="20" ry="12" fill="#2c1a0e"/>
+          <rect x="-19" y="1" width="7" height="50" rx="5" fill="#2c1a0e"/>
+          <rect x="13" y="1" width="7" height="50" rx="5" fill="#2c1a0e"/>
+          <ellipse cx="-7" cy="16" rx="4" ry="4" fill="#fff"/>
+          <circle cx="-7" cy="16" r="2.5" fill="#6b2d4a"/>
+          <circle cx="-6" cy="15" r="1" fill="#fff"/>
+          <ellipse cx="9" cy="16" rx="4" ry="4" fill="#fff"/>
+          <circle cx="9" cy="16" r="2.5" fill="#6b2d4a"/>
+          <circle cx="10" cy="15" r="1" fill="#fff"/>
+          <line x1="-11" y1="12" x2="-13" y2="10" stroke="#2c1a0e" stroke-width="1"/>
+          <line x1="-7" y1="11.5" x2="-7" y2="9" stroke="#2c1a0e" stroke-width="1"/>
+          <line x1="-3" y1="12" x2="-1" y2="10" stroke="#2c1a0e" stroke-width="1"/>
+          <line x1="5" y1="12" x2="3" y2="10" stroke="#2c1a0e" stroke-width="1"/>
+          <line x1="9" y1="11.5" x2="9" y2="9" stroke="#2c1a0e" stroke-width="1"/>
+          <line x1="13" y1="12" x2="15" y2="10" stroke="#2c1a0e" stroke-width="1"/>
+          <circle cx="-13" cy="22" r="5" fill="#ffb3c6" opacity=".5"/>
+          <circle cx="15" cy="22" r="5" fill="#ffb3c6" opacity=".5"/>
+          <path d="M-5 24 Q1 30 7 24" stroke="#c0706a" stroke-width="1.5" fill="none"/>
+          <text x="1" y="130" text-anchor="middle" font-size="9" fill="#ff6b9d" font-family="sans-serif">her</text>
+        </g>
+
+        <!-- heart between them -->
+        <text x="240" y="120" text-anchor="middle" font-size="18" fill="#ff6b9d" opacity=".8">
+          <animate attributeName="opacity" values=".5;1;.5" dur="1.5s" repeatCount="indefinite"/>
+          <animate attributeName="font-size" values="16;20;16" dur="1.5s" repeatCount="indefinite"/>
+          💕
+        </text>
+      </g>
+    </svg>
+  </div>
+
+  <div class="grow-card observe">
+    <p>
+      You know that movie you just watched — two people, not perfect, not without baggage,
+      but choosing each other <em>anyway</em>? That's it. That's the whole idea.
+    </p>
+    <p>
+      You bring your past. We don't let it define us — we just
+      <em>work through it together</em>. No judgment, no keeping score. Just two
+      people who actually care about each other, showing up every single day.
+    </p>
+    <p>
+      Whatever you've been through before me — we can talk about it, sit with it,
+      and figure it out. Together. That's not a burden. That's what this is for.
+    </p>
+    <p class="grow-tag">
+      Stay together. Grow together.<br/>Always in each other's corner. 💕
+    </p>
+  </div>
+</section>
+
+<!-- ══════════ S8: FINAL ══════════ -->
+<section class="screen s-final">
+  <div class="final-hearts">🥺</div>
+  <h2 class="final-title observe">Please Forgive Me</h2>
+  <p class="final-msg observe">
+    I'm not perfect. I never claimed to be. But I will always show up, always care,
+    and always fight for <em>us</em> — for this friendship, for this bond,
+    for every silly day and quiet good bonding still ahead of us.
+    <br/><br/>
+    You're my person. 🥺
+  </p>
+  <button class="accept-btn observe" onclick="acceptApology()">I Forgive You </button>
+</section>
+
+<script>
+/* ── PARTICLES ── */
+const canvas=document.getElementById('particles'),ctx=canvas.getContext('2d');
+let W,H,parts=[];
+const EM=['💕','💗','✨','🌸','💫','❤️','🌷','⭐'];
+function resize(){W=canvas.width=window.innerWidth;H=canvas.height=window.innerHeight}
+resize();window.addEventListener('resize',resize);
+function mkp(){return{x:Math.random()*W,y:H+20,vx:(Math.random()-.5)*.6,vy:-(Math.random()*.8+.4),sz:Math.random()*13+9,em:EM[Math.floor(Math.random()*EM.length)],a:0,life:0,max:Math.random()*200+160}}
+for(let i=0;i<28;i++){const p=mkp();p.y=Math.random()*H;p.life=Math.floor(Math.random()*p.max);parts.push(p)}
+(function loop(){ctx.clearRect(0,0,W,H);if(Math.random()<.04)parts.push(mkp());parts=parts.filter(p=>p.life<p.max);for(const p of parts){p.life++;p.x+=p.vx+Math.sin(p.life*.02)*.3;p.y+=p.vy;p.a=p.life<40?p.life/40:p.life>p.max-40?(p.max-p.life)/40:1;ctx.save();ctx.globalAlpha=p.a*.55;ctx.font=`${p.sz}px serif`;ctx.fillText(p.em,p.x,p.y);ctx.restore()}requestAnimationFrame(loop)})();
+
+/* ── OBSERVER ── */
+const obs=new IntersectionObserver(entries=>{entries.forEach(e=>{if(!e.isIntersecting)return;const grid=e.target.closest('.mgrid,.mini-grid,.emo-row');const delay=grid?Array.from(e.target.parentNode.children).indexOf(e.target)*90:0;setTimeout(()=>e.target.classList.add('visible'),delay);obs.unobserve(e.target)})},{threshold:.12});
+document.querySelectorAll('.observe,.tl').forEach(el=>obs.observe(el));
+
+/* ── MODAL FLOW ── */
+const STEPS=[
+  {
+    emoji:'👀',
+    title:'Wait wait wait...',
+    text:'Are you <em>sure</em> you want to forgive this stupid guy? Like... actually sure?',
+    yes:"Yes, I'm sure 💕",
+    no:"Let me think 😑"
+  },
+  {
+    emoji:'😅',
+    title:'Okay but like... REALLY?',
+    text:'I mean he genuinely sorry, you know. You can still change your mind. Are you <em>actually</em> forgiving me?',
+    yes:"Yes obviously, move on 🙄",
+    no:"Hmm... maybe not yet"
+  },
+  {
+    emoji:'💕',
+    title:'Tanu...',
+    text:`I promise you — I'm going to give you the importance you've always deserved. I will keep you safe, <em>always</em>. Under my shadow, you don't have to face anything alone.<br/><br/>
+I will be there with you — <strong>even when the world is against you</strong>. Even if your parents are against you — I will be the one standing right beside you, holding your hand.<br/><br/>
+I am that person who will stand with you no matter what. <em>Never forget that. Never ever.</em><br/><br/>
+Now that you've decided to forgive this stupid guy...<br/>📞 On call, tell me:
+<div class="code-box">Apology accepted 💕<br/>Code: <strong>0805</strong></div>
+<p class="code-hint">Hope you remember 😊</p>`,
+    yes:"I'll Call You Right Now 📞💕",
+    no:null
+  }
+];
+
+function acceptApology(){showStep(0)}
+
+function showStep(i){
+  const s=STEPS[i],ov=document.getElementById('modal');
+  document.getElementById('m-emoji').textContent=s.emoji;
+  document.getElementById('m-title').textContent=s.title;
+  document.getElementById('m-text').innerHTML=s.text;
+  const btns=document.getElementById('m-btns');
+  btns.innerHTML='';
+  const y=document.createElement('button');
+  y.className='m-yes';y.innerHTML=s.yes;
+  y.onclick=()=>{
+    if(i<STEPS.length-1){showStep(i+1)}
+    else{closeModal();setTimeout(()=>{launchConfetti();const ov=document.getElementById('burst'),b=document.getElementById('burst-text');b.innerHTML='💖 Apology Accepted! 💖<br/><span style="font-size:.38em;display:block;margin-top:10px;color:#f0c060;font-family:\'Playfair Display\',serif;font-style:italic">you are my kuccchiiiii kuccchhhhhiiii pie 🥧</span><span style="font-size:.32em;display:block;margin-top:10px;color:#e0c8d8;letter-spacing:2px">tap anywhere to close</span>';ov.classList.add('dim');b.classList.add('show');const dismiss=()=>{b.classList.remove('show');setTimeout(()=>ov.classList.remove('dim'),500);ov.removeEventListener('click',dismiss)};setTimeout(()=>ov.addEventListener('click',dismiss),600)},300)}
+  };
+  btns.appendChild(y);
+  if(s.no){const n=document.createElement('button');n.className='m-no';n.textContent=s.no;n.onclick=closeModal;btns.appendChild(n)}
+  ov.classList.add('open');
+}
+
+function closeModal(){document.getElementById('modal').classList.remove('open')}
+
+function launchConfetti(){const cols=['#ff6b9d','#f0c060','#9b59b6','#ff4d8d','#fff','#e8d5f5'];for(let i=0;i<150;i++)mkConfetti(cols[Math.floor(Math.random()*cols.length)])}
+function mkConfetti(color){const el=document.createElement('div');const sz=Math.random()*10+5;el.style.cssText=`position:fixed;width:${sz}px;height:${sz}px;background:${color};border-radius:${Math.random()>.5?'50%':'2px'};left:${Math.random()*100}vw;top:-${sz}px;z-index:998;pointer-events:none`;document.body.appendChild(el);const dur=Math.random()*2000+1400;el.animate([{transform:'translateY(0) rotate(0deg)',opacity:1},{transform:`translateY(${window.innerHeight+20}px) translateX(${(Math.random()-.5)*200}px) rotate(${Math.random()*720}deg)`,opacity:0}],{duration:dur,easing:'ease-in',fill:'forwards'}).addEventListener('finish',()=>el.remove())}
+</script>
+</body>
+</html>
